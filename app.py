@@ -39,14 +39,13 @@ if st.button("Predict Electricity Load"):
     }])
 
     prediction = model.predict(input_data)[0]
-
-   st.metric(
-    label="Predicted Electricity Load",
-    value=f"{prediction:,.2f} MWh"
-)
-
-st.caption(
-    "This is the model's estimated electricity grid load "
-    "based on the inputs provided."
-)
     
+    st.metric(
+        label="Predicted Electricity Load",
+        value=f"{prediction:,.2f} MWh"
+    )
+
+    st.caption(
+        "This is the model's estimated electricity grid load "
+        "based on the inputs provided."
+    )
