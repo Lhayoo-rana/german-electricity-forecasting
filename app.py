@@ -24,7 +24,31 @@ st.markdown(
 
 st.divider()
 
-model = joblib.load("models/random_forest_model.pkl")
+@st.cache_resource
+def load_model():
+    df = pd.read_csv("data/processed/electricity_featured.csv")
+
+    target = "grid load [MWh] Calculated resolutions"
+    features = ["hour", "day_of_week", "month", "is_weekend", "lag_1", "lag_24", "lag_168"]
+
+    X = df[features]
+    y = df[target]
+
+    split = int(len(X) * 0.8)
+
+    model = RandomForestRegressor(
+        n_estimators=300,
+        max_depth=20,
+        min_samples_split=2,
+        min_samples_leaf=1,
+        random_state=42
+    )
+
+    model.fit(X.iloc[:split], y.iloc[:split])
+
+    return model
+
+model = load_model()
 @st.cache_data
 def load_data():
     df = pd.read_csv("data/processed/electricity_cleaned.csv")
