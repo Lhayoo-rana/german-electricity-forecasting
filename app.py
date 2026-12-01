@@ -24,15 +24,21 @@ month = st.slider("Month", 1, 12, 1)
 is_weekend = st.selectbox("Is it a weekend?", [0, 1])
 
 lag_1 = st.number_input(
-    "Electricity load 1 hour ago (MWh)", min_value=0.0
+    "Electricity load 1 hour ago (MWh)",
+    min_value=0.0,
+    help="Electricity load recorded one hour before the prediction time."
 )
 
 lag_24 = st.number_input(
-    "Electricity load 24 hours ago (MWh)", min_value=0.0
+    "Electricity load 24 hours ago (MWh)",
+    min_value=0.0,
+    help="Electricity load recorded at the same hour on the previous day."
 )
 
 lag_168 = st.number_input(
-    "Electricity load 168 hours ago (MWh)", min_value=0.0
+    "Electricity load 168 hours ago (MWh)",
+    min_value=0.0,
+    help="Electricity load recorded at the same hour one week earlier."
 )
 
 if st.button("Predict Electricity Load"):
