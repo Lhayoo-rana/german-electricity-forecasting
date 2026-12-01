@@ -22,6 +22,14 @@ def load_data():
     return df
 
 df = load_data()
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Average Load", f"{df['grid load [MWh] Calculated resolutions'].mean():,.2f} MWh")
+
+col2.metric("Maximum Load", f"{df['grid load [MWh] Calculated resolutions'].max():,.2f} MWh")
+
+col3.metric("Minimum Load", f"{df['grid load [MWh] Calculated resolutions'].min():,.2f} MWh")
+
 st.header("Historical Electricity Load")
 
 st.header("Historical Electricity Load")
