@@ -1,43 +1,48 @@
 # Germany Electricity Consumption Forecasting
+
 ## Live Demo
 
-Try the dashboard here: [Germany Electricity load Dashboard](https://german-electricity-forecasting-ahxbk2pxjvcbpcty4nam4n.streamlit.app/)
+Check out the dashboard here: [Germany Electricity Load Dashboard](https://german-electricity-forecasting-ahxbk2pxjvcbpcty4nam4n.streamlit.app/)
 
-## Project Overview
+## About the Project
 
-This project focuses on analysing and forecasting electricity consumption in Germany using historical electricity data. The aim is to apply data science and machine learning techniques to identify electricity consumption patterns and develop forecasting models that can estimate future electricity demand.
+This project is about analysing electricity consumption in Germany and using machine learning to predict electricity demand.
 
-Accurate electricity demand forecasting can support energy planning, resource allocation, grid management, and decision-making in the energy sector.
+I wanted to explore how electricity demand changes over time, whether there are noticeable daily and weekly patterns, and how historical data can be used to predict future grid load. I also wanted to put the model into a simple dashboard so that the results could be explored interactively.
 
-## Research Problem
+The project covers data cleaning, analysis, feature engineering, model training, evaluation and dashboard development.
 
-Electricity consumption changes over time due to factors such as weather conditions, seasonal patterns, economic activity, and human behaviour. Understanding these patterns and predicting future demand is important for maintaining a reliable and efficient electricity supply.
+## The Problem
 
-This project investigates how historical electricity consumption data can be used to forecast future demand in Germany.
+Electricity demand is not the same every hour or every day. It changes depending on different patterns and factors, making it important to understand how demand behaves and how it can be predicted.
 
-## Project Objectives
+In this project, I use historical electricity data to explore these patterns and build a machine learning model that predicts grid load in Germany.
 
-- Collect and understand historical electricity consumption data.
-- Clean and preprocess the dataset.
-- Explore daily, weekly, and seasonal consumption patterns.
-- Identify important trends and variations in electricity demand.
-- Develop and evaluate machine learning forecasting models.
-- Compare model performance and identify a suitable forecasting approach.
+## Project Goals
+
+- Clean and prepare the electricity dataset.
+- Explore electricity demand patterns over time.
+- Create useful features for forecasting.
+- Train and compare machine learning models.
+- Evaluate the models and improve their performance through tuning.
+- Build an interactive dashboard to explore the data and make predictions.
 
 ## Dataset
 
-**Source:** SMARD – German electricity market data platform  
-**Website:** https://www.smard.de/en/downloadcenter  
-**Geographical coverage:** Germany  
-**Data period:** 1 January 2024 – 31 December 2025  
-**Data frequency:** Hourly  
-**Main target variable:** Grid load (MWh)
+- **Source:** SMARD – German electricity market data platform
+- **Website:** [SMARD Data Download](https://www.smard.de/en/downloadcenter)
+- **Country:** Germany
+- **Period:** 1 January 2024 – 31 December 2025
+- **Frequency:** Hourly
+- **Target variable:** Grid load (MWh)
 
-The dataset contains electricity-related variables, including grid load, grid load including hydro pumped storage, hydro pumped storage, and residual load.
+The dataset contains several electricity-related variables, including grid load, grid load including hydro pumped storage, hydro pumped storage and residual load.
 
-**Data licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), subject to the applicable SMARD data-use terms. Attribution will be provided when using the data.
+For this project, grid load was selected as the target variable for prediction.
 
-## Tools and Technologies
+**Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), subject to the applicable SMARD data-use terms.
+
+## Tools Used
 
 - Python
 - Jupyter Notebook
@@ -46,43 +51,133 @@ The dataset contains electricity-related variables, including grid load, grid lo
 - Matplotlib
 - Seaborn
 - Scikit-learn
+- Streamlit
+- Joblib
 
-## Project Workflow
+## Project Steps
 
-1. Data collection
-2. Data cleaning and preprocessing
-3. Exploratory data analysis (EDA)
-4. Feature engineering
-5. Model development
-6. Model evaluation
-7. Results and conclusions
+1. **Data Cleaning** – I checked the dataset, handled the data preparation and made sure it was ready for analysis.
+2. **Exploratory Data Analysis** – I explored electricity demand patterns and how load varies over time.
+3. **Feature Engineering** – I created time-based features and lag features to help the models learn from previous electricity demand.
+4. **Model Training** – I trained Linear Regression and Random Forest models.
+5. **Model Evaluation** – I compared the models using MAE, RMSE and R².
+6. **Hyperparameter Tuning** – I tuned the Random Forest model to improve its performance.
+7. **Dashboard Development** – I built an interactive dashboard using Streamlit.
+8. **Deployment** – I deployed the dashboard so it can be accessed online.
 
-## Planned Machine Learning Models
+## Feature Engineering
 
-- Linear Regression
-- Random Forest Regressor
-- Additional time-series forecasting approaches, depending on the results of exploratory analysis.
+I created the following features to help the model capture electricity demand patterns:
+
+| Feature | Description |
+|---|---|
+| `hour` | Hour of the day |
+| `day_of_week` | Day of the week |
+| `month` | Month of the year |
+| `is_weekend` | Indicates whether the day is a weekend |
+| `lag_1` | Load from the previous hour |
+| `lag_24` | Load from 24 hours earlier |
+| `lag_168` | Load from the same hour one week earlier |
+
+These features were created to give the models information about time and previous electricity demand.
+
+## Model Results
+
+I tested two models: Linear Regression and Random Forest Regressor. To evaluate them, I used chronological time-series cross-validation.
+
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Linear Regression | 1,429.58 | 1,848.07 | 0.9530 |
+| Random Forest | 648.76 | 874.27 | 0.9891 |
+
+The Random Forest model performed better than Linear Regression across the cross-validation folds.
+
+### Random Forest Tuning
+
+I used RandomizedSearchCV with TimeSeriesSplit to find a better set of parameters for the Random Forest model.
+
+The best parameters were:
+
+```python
+{
+    'n_estimators': 300,
+    'min_samples_split': 2,
+    'min_samples_leaf': 1,
+    'max_depth': 20
+}
+```
+
+The best cross-validation MAE was **668.34 MWh**.
+
+### Final Evaluation
+
+After tuning, I evaluated the model on a chronological holdout test set.
+
+| Metric | Result |
+|---|---:|
+| MAE | 564.88 MWh |
+| RMSE | 762.62 MWh |
+| R² | 0.9932 |
+
+The final model achieved an R² of 0.9932 on the test data, with relatively low prediction errors compared with the scale of the electricity load values.
+
+## Dashboard
+
+The dashboard allows users to:
+
+- View an overview of electricity load.
+- Explore weekly electricity demand patterns using a heatmap.
+- Compare load distributions across weekdays.
+- Explore historical load over a selected date range.
+- Adjust input features and generate a prediction.
+- Compare the prediction with historical load context.
+
+The dashboard was built with Streamlit and deployed using Streamlit Community Cloud.
 
 ## Repository Structure
 
 ```text
-germany-electricity-forecasting/
+german-electricity-forecasting/
 │
 ├── data/
-├── figures/
+│   └── processed/
+│
 ├── notebooks/
-├── reports/
+│   ├── 01_data_cleaning.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   └── 03_modeling.ipynb
+│
+├── models/
+│
+├── results/
+│   ├── figures/
+│   │   ├── daily_load.png
+│   │   └── actual_vs_predicted.png
+│   │
+│   └── tables/
+│       └── final_model_results.csv
+│
 ├── src/
-├── README.md
-└── requirements.txt
+│   └── save_model.py
+│
+├── tests/
+├── app.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ## Project Status
 
-**Current stage:** Project setup and dataset preparation.
+The main stages of the project have been completed, including data cleaning, feature engineering, model training, evaluation, tuning and dashboard deployment.
 
-Further updates will be added as data analysis, model development, and evaluation progress.
+The dashboard is available through the live demo link at the top of this README.
 
-## Data Attribution
+## Data Source and Attribution
 
-Electricity data sourced from SMARD, the German electricity market data platform. Please refer to the SMARD data-use terms: https://www.smard.de/en/all-about-our-data-download-section-210130
+The electricity data used in this project comes from **SMARD**, the German electricity market data platform.
+
+- [SMARD Data Download](https://www.smard.de/en/downloadcenter)
+- [SMARD Data Use Information](https://www.smard.de/en/all-about-our-data-download-section-210130)
+
+The data is used in accordance with the applicable SMARD data-use terms and licence.
