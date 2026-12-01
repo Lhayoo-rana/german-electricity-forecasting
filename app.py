@@ -319,6 +319,11 @@ if st.sidebar.button("Predict Electricity Load"):
 
     plt.tight_layout()
     st.pyplot(fig)
+    st.caption(
+    "Illustrative visualization comparing the predicted load with "
+    "the historical average. The waves do not represent actual "
+    "hour-by-hour forecast values."
+)
     
 else:
     st.info(
