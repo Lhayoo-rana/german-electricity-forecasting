@@ -136,6 +136,7 @@ The dashboard was built with Streamlit and deployed using Streamlit Community Cl
 
 ## Repository Structure
 
+```text
 german-electricity-forecasting/
 │
 ├── .streamlit/
@@ -165,7 +166,6 @@ german-electricity-forecasting/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
 
 ## Project Status
 
