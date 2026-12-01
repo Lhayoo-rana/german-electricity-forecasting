@@ -2,7 +2,12 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-st.title("Germany Electricity Load Prediction")
+st.header("Prediction Inputs")
+
+st.caption(
+    "Enter the time-related information and recent electricity "
+    "load values to estimate Germany's grid load."
+)
 
 st.write(
     "This app predicts electricity grid load in Germany "
