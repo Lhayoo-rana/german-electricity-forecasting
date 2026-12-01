@@ -42,8 +42,6 @@ st.line_chart(hourly_load)
 
 st.header("Average Electricity Load by Day")
 
-import altair as alt
-
 df["day_of_week"] = df["Start date"].dt.dayofweek
 
 daily_load = df.groupby("day_of_week", as_index=False)[
@@ -60,13 +58,11 @@ daily_load["day"] = daily_load["day_of_week"].map({
     6: "Sunday"
 })
 
-chart = alt.Chart(daily_load).mark_bar().encode(
-    x=alt.X("grid load [MWh] Calculated resolutions:Q", title="Average Load (MWh)"),
-    y=alt.Y("day:N", sort=None, title="Day of Week"),
-    tooltip=["day", "grid load [MWh] Calculated resolutions"]
+st.scatter_chart(
+    daily_load,
+    x="day",
+    y="grid load [MWh] Calculated resolutions"
 )
-
-st.altair_chart(chart, use_container_width=True)
 
 st.header("Historical Electricity Load")
 
