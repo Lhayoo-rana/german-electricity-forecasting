@@ -205,32 +205,24 @@ if st.sidebar.button("Predict Electricity Load"):
 
     st.subheader("Prediction Result")
 
-st.metric(
-    label="Predicted Electricity Load",
-    value=f"{prediction:,.2f} MWh"
-)
+    st.metric(
+        label="Predicted Electricity Load",
+        value=f"{prediction:,.2f} MWh"
+    )
 
-average_load = df["grid load [MWh] Calculated resolutions"].mean()
+    average_load = df["grid load [MWh] Calculated resolutions"].mean()
+    difference = prediction - average_load
 
-difference = prediction - average_load
+    col1, col2 = st.columns(2)
 
-col1, col2 = st.columns(2)
+    col1.metric("Historical Average", f"{average_load:,.0f} MWh")
+    col2.metric("Difference from Average", f"{difference:+,.0f} MWh")
 
-col1.metric(
-    "Historical Average",
-    f"{average_load:,.0f} MWh"
-)
+    st.caption(
+        "The prediction is compared with the average grid load "
+        "in the historical dataset."
+    )
 
-col2.metric(
-    "Difference from Average",
-    f"{difference:+,.0f} MWh",
-    delta=f"{difference:+,.0f} MWh"
-)
-
-st.caption(
-    "The prediction is compared with the average grid load "
-    "in the historical dataset."
-)
 else:
     st.info(
         "Adjust the prediction inputs in the sidebar and click "
