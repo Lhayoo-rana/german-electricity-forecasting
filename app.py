@@ -40,6 +40,21 @@ hourly_load = df.groupby("hour")[
 
 st.bar_chart(hourly_load)
 
+st.header("Average Load by Day of Week")
+
+df["day_of_week"] = df["Start date"].dt.dayofweek
+
+daily_load = df.groupby("day_of_week")[
+    "grid load [MWh] Calculated resolutions"
+].mean()
+
+daily_load.index = [
+    "Monday", "Tuesday", "Wednesday", "Thursday",
+    "Friday", "Saturday", "Sunday"
+]
+
+st.bar_chart(daily_load)
+
 st.header("Historical Electricity Load")
 
 start_date = df["Start date"].min().date()
