@@ -136,8 +136,9 @@ The dashboard was built with Streamlit and deployed using Streamlit Community Cl
 
 ## Repository Structure
 
-```text
 german-electricity-forecasting/
+│
+├── .streamlit/
 │
 ├── data/
 │   └── processed/
@@ -146,8 +147,6 @@ german-electricity-forecasting/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_feature_engineering.ipynb
 │   └── 03_modeling.ipynb
-│
-├── models/
 │
 ├── results/
 │   ├── figures/
@@ -160,12 +159,13 @@ german-electricity-forecasting/
 ├── src/
 │   └── save_model.py
 │
+├── reports/
 ├── tests/
 ├── app.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-```
+
 
 ## Project Status
 
