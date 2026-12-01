@@ -30,7 +30,7 @@ col2.metric("Maximum Load", f"{df['grid load [MWh] Calculated resolutions'].max(
 
 col3.metric("Minimum Load", f"{df['grid load [MWh] Calculated resolutions'].min():,.2f} MWh")
 
-st.header("Average Load by Hour")
+st.header("Average Electricity Load Throughout the Day")
 
 df["hour"] = df["Start date"].dt.hour
 
@@ -38,7 +38,7 @@ hourly_load = df.groupby("hour")[
     "grid load [MWh] Calculated resolutions"
 ].mean()
 
-st.bar_chart(hourly_load)
+st.line_chart(hourly_load)
 
 st.header("Average Load by Day of Week")
 
