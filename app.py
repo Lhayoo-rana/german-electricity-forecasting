@@ -155,14 +155,14 @@ st.pyplot(fig)
 st.subheader("Historical Load Explorer")
 
 st.caption(
-    "Explore how electricity grid load changes over a selected period."
+    "Explore electricity grid load over time by selecting a date range."
 )
 
 start_date = df["Start date"].min().date()
 end_date = df["Start date"].max().date()
 
 selected_dates = st.date_input(
-    "Choose a period",
+    "Select date range",
     value=(start_date, end_date),
     min_value=start_date,
     max_value=end_date
@@ -178,12 +178,14 @@ if len(selected_dates) == 2:
         filtered_df.set_index("Start date")[
             "grid load [MWh] Calculated resolutions"
         ],
-        height=400
+        height=450,
+        use_container_width=True
     )
 
-st.divider()
-
-st.sidebar.header("Prediction Inputs")
+    st.caption(
+        f"Showing {len(filtered_df):,} hourly observations "
+        "for the selected period."
+    )
 
 hour = st.sidebar.slider("Hour of the day", 0, 23, 12)
 day_of_week = st.sidebar.slider("Day of the week (0 = Monday)", 0, 6, 0)
