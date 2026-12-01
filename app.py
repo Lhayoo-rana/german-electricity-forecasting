@@ -224,29 +224,36 @@ if st.sidebar.button("Predict Electricity Load"):
         "in the historical dataset."
     )
     
-    fig, ax = plt.subplots(figsize=(10, 4))
+    percentage_difference = (difference / average_load) * 100
 
-    labels = [
-        "1 Hour Ago",
-        "24 Hours Ago",
-        "168 Hours Ago",
-        "Predicted"
-    ]
+    st.markdown("### Forecast Summary")
 
-    values = [lag_1, lag_24, lag_168, prediction]
+    col1, col2, col3 = st.columns(3)
 
-    bars = ax.bar(
-        labels,
-        values,
-        color=["#64748B", "#94A3B8", "#CBD5E1", "#16A085"]
+    col1.metric(
+        "Predicted Grid Load",
+        f"{prediction:,.2f} MWh"
     )
 
-    ax.set_ylabel("Grid Load (MWh)")
-    ax.set_title("Recent Load Values and Prediction")
-    ax.grid(axis="y", alpha=0.2)
+    col2.metric(
+        "Historical Average",
+        f"{average_load:,.0f} MWh"
+    )
 
-    plt.tight_layout()
-    st.pyplot(fig)
+    col3.metric(
+        "Difference from Average",
+        f"{percentage_difference:+.2f}%",
+        delta=f"{difference:+,.0f} MWh"
+    )
+
+    st.progress(
+        min(max(prediction / (maximum_load * 1.2), 0.0), 1.0)
+    )
+
+    st.caption(
+        "The progress indicator represents the predicted load "
+        "relative to the maximum historical load, with a small buffer."
+    )
 else:
     st.info(
         "Adjust the prediction inputs in the sidebar and click "
