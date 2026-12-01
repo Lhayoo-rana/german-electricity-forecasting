@@ -214,7 +214,7 @@ if st.sidebar.button("Predict Electricity Load"):
     average_load = df["grid load [MWh] Calculated resolutions"].mean()
     difference = prediction - average_load
 
-        percentage_difference = (difference / average_load) * 100
+    percentage_difference = (difference / average_load) * 100
 
     st.subheader("Forecast Result with Context")
 
