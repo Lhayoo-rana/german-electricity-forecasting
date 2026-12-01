@@ -155,7 +155,7 @@ st.pyplot(fig)
 st.subheader("Historical Load Explorer")
 
 st.caption(
-    "Explore electricity grid load over time by selecting a date range."
+    "Explore daily average electricity load over a selected period."
 )
 
 start_date = df["Start date"].min().date()
@@ -169,22 +169,25 @@ selected_dates = st.date_input(
 )
 
 if len(selected_dates) == 2:
+
     filtered_df = df[
         (df["Start date"].dt.date >= selected_dates[0]) &
         (df["Start date"].dt.date <= selected_dates[1])
-    ]
+    ].copy()
 
-    st.line_chart(
+    daily_load = (
         filtered_df.set_index("Start date")[
             "grid load [MWh] Calculated resolutions"
-        ],
-        height=450,
-        use_container_width=True
+        ].resample("D").mean()
+    )
+
+    st.line_chart(
+        daily_load,
+        height=400
     )
 
     st.caption(
-        f"Showing {len(filtered_df):,} hourly observations "
-        "for the selected period."
+        f"Displaying {len(daily_load):,} daily averages."
     )
 
 hour = st.sidebar.slider("Hour of the day", 0, 23, 12)
