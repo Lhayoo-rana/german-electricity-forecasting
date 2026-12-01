@@ -103,7 +103,9 @@ st.divider()
 
 st.header("Electricity Load Distribution by Day")
 
-import matplotlib.pyplot as plt
+st.caption(
+    "Distribution of electricity grid load across the days of the week."
+)
 
 df["day_of_week"] = df["Start date"].dt.dayofweek
 
@@ -117,18 +119,35 @@ df["day"] = df["day_of_week"].map({
     6: "Sunday"
 })
 
-fig, ax = plt.subplots(figsize=(10, 5))
+fig, ax = plt.subplots(figsize=(12, 5))
 
-df.boxplot(
-    column="grid load [MWh] Calculated resolutions",
-    by="day",
-    ax=ax
+days = [
+    "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday", "Sunday"
+]
+
+data = [
+    df[df["day"] == day]["grid load [MWh] Calculated resolutions"]
+    for day in days
+]
+
+ax.boxplot(
+    data,
+    patch_artist=True,
+    medianprops=dict(color="black", linewidth=2),
+    flierprops=dict(
+        marker="o",
+        markersize=3,
+        markerfacecolor="gray",
+        alpha=0.4
+    )
 )
 
-ax.set_title("Electricity Load Distribution by Day")
+ax.set_xticklabels(days)
 ax.set_xlabel("Day of Week")
 ax.set_ylabel("Grid Load (MWh)")
-fig.suptitle("")
+ax.set_title("Grid Load Distribution Across the Week")
+ax.grid(axis="y", alpha=0.3)
 
 plt.tight_layout()
 st.pyplot(fig)
