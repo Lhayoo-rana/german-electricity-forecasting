@@ -223,8 +223,8 @@ if st.sidebar.button("Predict Electricity Load"):
         "The prediction is compared with the average grid load "
         "in the historical dataset."
     )
-
-      fig, ax = plt.subplots(figsize=(10, 4))
+    
+    fig, ax = plt.subplots(figsize=(10, 4))
 
     x = np.linspace(0, 10, 200)
 
