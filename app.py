@@ -222,17 +222,18 @@ if st.sidebar.button("Predict Electricity Load"):
         "The prediction is compared with the average grid load "
         "in the historical dataset."
     )
+
     fig, ax = plt.subplots(figsize=(8, 4))
 
-labels = ["Predicted Load", "Historical Average"]
-values = [prediction, average_load]
+    labels = ["Predicted Load", "Historical Average"]
+    values = [prediction, average_load]
 
-ax.bar(labels, values)
-ax.set_ylabel("Grid Load (MWh)")
-ax.set_title("Predicted Load vs Historical Average")
+    ax.bar(labels, values)
+    ax.set_ylabel("Grid Load (MWh)")
+    ax.set_title("Predicted Load vs Historical Average")
 
-plt.tight_layout()
-st.pyplot(fig)
+    plt.tight_layout()
+    st.pyplot(fig)
 
 else:
     st.info(
