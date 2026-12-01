@@ -214,6 +214,42 @@ if st.sidebar.button("Predict Electricity Load"):
     average_load = df["grid load [MWh] Calculated resolutions"].mean()
     difference = prediction - average_load
 
+        percentage_difference = (difference / average_load) * 100
+
+    st.subheader("Forecast Result with Context")
+
+    if difference > 0:
+        context = (
+            f"The predicted electricity load is **{difference:,.2f} MWh "
+            f"({percentage_difference:+.2f}%) above** the historical average."
+        )
+    elif difference < 0:
+        context = (
+            f"The predicted electricity load is **{abs(difference):,.2f} MWh "
+            f"({percentage_difference:+.2f}%) below** the historical average."
+        )
+    else:
+        context = "The predicted electricity load is equal to the historical average."
+
+    st.markdown(context)
+
+    st.subheader("How the Prediction Was Generated")
+
+    st.markdown(
+        f"""
+        The model generated this prediction using the selected time information
+        (hour, day, month and weekend status), together with recent electricity
+        load values from 1 hour, 24 hours and 168 hours ago.
+
+        The predicted load is **{prediction:,.2f} MWh**. It is
+        **{percentage_difference:+.2f}%** relative to the historical average
+        load of **{average_load:,.2f} MWh**.
+
+        These inputs help the Random Forest model identify patterns in the
+        historical data and estimate electricity grid load.
+        """
+    )
+
     col1, col2 = st.columns(2)
 
     col1.metric("Historical Average", f"{average_load:,.0f} MWh")
