@@ -226,34 +226,40 @@ if st.sidebar.button("Predict Electricity Load"):
     
     percentage_difference = (difference / average_load) * 100
 
-    st.markdown("### Forecast Summary")
+    fig, ax = plt.subplots(figsize=(10, 4))
 
-    col1, col2, col3 = st.columns(3)
+    x = np.linspace(0, 10, 200)
 
-    col1.metric(
-        "Predicted Grid Load",
-        f"{prediction:,.2f} MWh"
+    predicted_wave = prediction + (prediction * 0.08) * np.sin(x)
+    average_wave = average_load + (average_load * 0.08) * np.sin(x + 1)
+
+    fig.patch.set_facecolor("#111827")
+    ax.set_facecolor("#111827")
+
+    ax.plot(x, predicted_wave, color="#16A085", linewidth=2.5, label="Predicted Load")
+    ax.fill_between(x, predicted_wave, color="#16A085", alpha=0.35)
+
+    ax.plot(x, average_wave, color="#E69F00", linewidth=2.5, label="Historical Average")
+    ax.fill_between(x, average_wave, color="#E69F00", alpha=0.30)
+
+    ax.set_title(
+        f"Predicted Load vs Historical Average ({percentage_difference:+.2f}%)",
+        color="white"
     )
 
-    col2.metric(
-        "Historical Average",
-        f"{average_load:,.0f} MWh"
-    )
+    ax.set_ylabel("Grid Load (MWh)", color="white")
+    ax.set_xticks([])
+    ax.tick_params(colors="white")
 
-    col3.metric(
-        "Difference from Average",
-        f"{percentage_difference:+.2f}%",
-        delta=f"{difference:+,.0f} MWh"
-    )
+    ax.legend(facecolor="#111827", labelcolor="white")
+    ax.grid(alpha=0.15, color="white")
 
-    st.progress(
-        min(max(prediction / (maximum_load * 1.2), 0.0), 1.0)
-    )
+    for spine in ax.spines.values():
+        spine.set_color("#374151")
 
-    st.caption(
-        "The progress indicator represents the predicted load "
-        "relative to the maximum historical load, with a small buffer."
-    )
+    plt.tight_layout()
+    st.pyplot(fig)
+    
 else:
     st.info(
         "Adjust the prediction inputs in the sidebar and click "
