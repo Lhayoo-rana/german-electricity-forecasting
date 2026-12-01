@@ -15,8 +15,14 @@ st.write(
 )
 
 model = joblib.load("models/random_forest_model.pkl")
+@st.cache_data
+def load_data():
+    df = pd.read_csv("data/processed/energy_consumption_cleaned.csv")
+    df["Start date"] = pd.to_datetime(df["Start date"])
+    return df
 
-# Sidebar inputs
+df = load_data()
+
 st.sidebar.header("Prediction Inputs")
 
 hour = st.sidebar.slider("Hour of the day", 0, 23, 12)
