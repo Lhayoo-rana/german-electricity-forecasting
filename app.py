@@ -57,23 +57,46 @@ col3.metric(
 st.caption("Statistics calculated from the historical dataset.")
 st.divider()
 
-st.subheader("Daily Electricity Load Profile")
+st.subheader("Weekly Electricity Load Pattern")
 
 st.caption(
-    "This chart shows the average electricity grid load "
-    "for each hour of the day across the dataset."
+    "Average electricity load by hour and day of the week "
+    "based on historical data."
 )
 
 df["hour"] = df["Start date"].dt.hour
+df["day_of_week"] = df["Start date"].dt.dayofweek
 
-hourly_load = df.groupby("hour")[
-    "grid load [MWh] Calculated resolutions"
-].mean()
-
-st.line_chart(
-    hourly_load,
-    height=350
+heatmap_data = df.pivot_table(
+    index="day_of_week",
+    columns="hour",
+    values="grid load [MWh] Calculated resolutions",
+    aggfunc="mean"
 )
+
+heatmap_data.index = [
+    "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday", "Sunday"
+]
+
+fig, ax = plt.subplots(figsize=(14, 5))
+
+im = ax.imshow(
+    heatmap_data,
+    aspect="auto",
+    cmap="YlGnBu"
+)
+
+ax.set_xlabel("Hour of Day")
+ax.set_ylabel("Day of Week")
+ax.set_xticks(range(24))
+ax.set_yticks(range(7))
+ax.set_yticklabels(heatmap_data.index)
+
+fig.colorbar(im, ax=ax, label="Grid Load (MWh)")
+
+plt.tight_layout()
+st.pyplot(fig)
 
 st.divider()
 
