@@ -1,4 +1,6 @@
 import streamlit as st
+import pandas as pd
+import joblib
 
 st.title("Germany Electricity Load Prediction")
 
@@ -6,6 +8,8 @@ st.write(
     "This app predicts electricity grid load in Germany "
     "using a machine learning model."
 )
+
+model = joblib.load("models/random_forest_model.pkl")
 
 st.header("Prediction Inputs")
 
@@ -18,4 +22,18 @@ lag_1 = st.number_input("Load 1 hour ago (MWh)", min_value=0.0)
 lag_24 = st.number_input("Load 24 hours ago (MWh)", min_value=0.0)
 lag_168 = st.number_input("Load 168 hours ago (MWh)", min_value=0.0)
 
-st.info("Inputs are ready. Prediction functionality will be connected next.")
+if st.button("Predict Electricity Load"):
+    input_data = pd.DataFrame([{
+        "hour": hour,
+        "day_of_week": day_of_week,
+        "month": month,
+        "is_weekend": is_weekend,
+        "lag_1": lag_1,
+        "lag_24": lag_24,
+        "lag_168": lag_168
+    }])
+
+    prediction = model.predict(input_data)[0]
+
+    st.success(f"Predicted Electricity Load: {prediction:,.2f} MWh")
+    
