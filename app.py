@@ -17,7 +17,7 @@ st.write(
 model = joblib.load("models/random_forest_model.pkl")
 @st.cache_data
 def load_data():
-    df = pd.read_csv("data/processed/energy_consumption_cleaned.csv")
+    df = pd.read_csv("data/processed/electricity_cleaned.csv")
     df["Start date"] = pd.to_datetime(df["Start date"])
     return df
 
