@@ -24,9 +24,29 @@ def load_data():
 df = load_data()
 st.header("Historical Electricity Load")
 
-st.line_chart(
-    df.set_index("Start date")["grid load [MWh] Calculated resolutions"]
+st.header("Historical Electricity Load")
+
+start_date = df["Start date"].min().date()
+end_date = df["Start date"].max().date()
+
+selected_dates = st.date_input(
+    "Select date range",
+    value=(start_date, end_date),
+    min_value=start_date,
+    max_value=end_date
 )
+
+if len(selected_dates) == 2:
+    filtered_df = df[
+        (df["Start date"].dt.date >= selected_dates[0]) &
+        (df["Start date"].dt.date <= selected_dates[1])
+    ]
+
+    st.line_chart(
+        filtered_df.set_index("Start date")[
+            "grid load [MWh] Calculated resolutions"
+        ]
+    )
 
 st.sidebar.header("Prediction Inputs")
 
