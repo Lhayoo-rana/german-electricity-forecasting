@@ -22,6 +22,11 @@ def load_data():
     return df
 
 df = load_data()
+st.header("Historical Electricity Load")
+
+st.line_chart(
+    df.set_index("Start date")["grid load [MWh] Calculated resolutions"]
+)
 
 st.sidebar.header("Prediction Inputs")
 
