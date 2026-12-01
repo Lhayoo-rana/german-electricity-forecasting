@@ -226,30 +226,24 @@ if st.sidebar.button("Predict Electricity Load"):
     
     fig, ax = plt.subplots(figsize=(10, 4))
 
-    x = np.linspace(0, 10, 200)
+    labels = [
+        "1 Hour Ago",
+        "24 Hours Ago",
+        "168 Hours Ago",
+        "Predicted"
+    ]
 
-    predicted_wave = prediction + (prediction * 0.08) * np.sin(x)
-    average_wave = average_load + (average_load * 0.08) * np.sin(x + 1)
+    values = [lag_1, lag_24, lag_168, prediction]
 
-    fig.patch.set_facecolor("#111827")
-    ax.set_facecolor("#111827")
+    bars = ax.bar(
+        labels,
+        values,
+        color=["#64748B", "#94A3B8", "#CBD5E1", "#16A085"]
+    )
 
-    ax.plot(x, predicted_wave, color="#16A085", linewidth=2.5, label="Predicted Load")
-    ax.fill_between(x, predicted_wave, color="#16A085", alpha=0.35)
-
-    ax.plot(x, average_wave, color="#E69F00", linewidth=2.5, label="Historical Average")
-    ax.fill_between(x, average_wave, color="#E69F00", alpha=0.30)
-
-    ax.set_title("Predicted Load vs Historical Average", color="white")
-    ax.set_ylabel("Grid Load (MWh)", color="white")
-    ax.set_xticks([])
-    ax.tick_params(colors="white")
-
-    ax.legend(facecolor="#111827", labelcolor="white")
-    ax.grid(alpha=0.15, color="white")
-
-    for spine in ax.spines.values():
-        spine.set_color("#374151")
+    ax.set_ylabel("Grid Load (MWh)")
+    ax.set_title("Recent Load Values and Prediction")
+    ax.grid(axis="y", alpha=0.2)
 
     plt.tight_layout()
     st.pyplot(fig)
