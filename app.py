@@ -1,18 +1,27 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import matplotlib.pyplot as plt
 
 st.set_page_config(
-    page_title="Germany Electricity Load Forecast",
+    page_title="Germany Electricity Load Dashboard",
     page_icon="⚡",
     layout="wide"
 )
 
-st.title("⚡ Germany Electricity Load Forecast")
-st.write(
-    "Explore electricity load patterns and estimate grid load "
-    "using a machine learning model."
+st.title("⚡ Germany Electricity Load Dashboard ⚡")
+
+st.markdown(
+    """
+    <p style="font-size:18px; color:gray;">
+    Explore electricity consumption patterns in Germany and generate
+    grid load predictions using a machine learning model.
+    </p>
+    """,
+    unsafe_allow_html=True
 )
+
+st.divider()
 
 model = joblib.load("models/random_forest_model.pkl")
 @st.cache_data
@@ -22,15 +31,38 @@ def load_data():
     return df
 
 df = load_data()
+st.subheader("Grid Load Overview")
+
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Average Load", f"{df['grid load [MWh] Calculated resolutions'].mean():,.2f} MWh")
+average_load = df["grid load [MWh] Calculated resolutions"].mean()
+maximum_load = df["grid load [MWh] Calculated resolutions"].max()
+minimum_load = df["grid load [MWh] Calculated resolutions"].min()
 
-col2.metric("Maximum Load", f"{df['grid load [MWh] Calculated resolutions'].max():,.2f} MWh")
+col1.metric(
+    "Average Grid Load",
+    f"{average_load:,.0f} MWh"
+)
 
-col3.metric("Minimum Load", f"{df['grid load [MWh] Calculated resolutions'].min():,.2f} MWh")
+col2.metric(
+    "Peak Grid Load",
+    f"{maximum_load:,.0f} MWh"
+)
 
-st.header("Average Electricity Load Throughout the Day")
+col3.metric(
+    "Minimum Grid Load",
+    f"{minimum_load:,.0f} MWh"
+)
+
+st.caption("Statistics calculated from the historical dataset.")
+st.divider()
+
+st.subheader("Daily Electricity Load Profile")
+
+st.caption(
+    "This chart shows the average electricity grid load "
+    "for each hour of the day across the dataset."
+)
 
 df["hour"] = df["Start date"].dt.hour
 
@@ -38,7 +70,12 @@ hourly_load = df.groupby("hour")[
     "grid load [MWh] Calculated resolutions"
 ].mean()
 
-st.line_chart(hourly_load)
+st.line_chart(
+    hourly_load,
+    height=350
+)
+
+st.divider()
 
 st.header("Electricity Load Distribution by Day")
 
@@ -72,13 +109,17 @@ fig.suptitle("")
 plt.tight_layout()
 st.pyplot(fig)
 
-st.header("Historical Electricity Load")
+st.subheader("Historical Load Explorer")
+
+st.caption(
+    "Explore how electricity grid load changes over a selected period."
+)
 
 start_date = df["Start date"].min().date()
 end_date = df["Start date"].max().date()
 
 selected_dates = st.date_input(
-    "Select date range",
+    "Choose a period",
     value=(start_date, end_date),
     min_value=start_date,
     max_value=end_date
@@ -93,8 +134,11 @@ if len(selected_dates) == 2:
     st.line_chart(
         filtered_df.set_index("Start date")[
             "grid load [MWh] Calculated resolutions"
-        ]
+        ],
+        height=400
     )
+
+st.divider()
 
 st.sidebar.header("Prediction Inputs")
 
