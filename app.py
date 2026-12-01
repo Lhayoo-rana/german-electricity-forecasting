@@ -30,7 +30,15 @@ col2.metric("Maximum Load", f"{df['grid load [MWh] Calculated resolutions'].max(
 
 col3.metric("Minimum Load", f"{df['grid load [MWh] Calculated resolutions'].min():,.2f} MWh")
 
-st.header("Historical Electricity Load")
+st.header("Average Load by Hour")
+
+df["hour"] = df["Start date"].dt.hour
+
+hourly_load = df.groupby("hour")[
+    "grid load [MWh] Calculated resolutions"
+].mean()
+
+st.bar_chart(hourly_load)
 
 st.header("Historical Electricity Load")
 
