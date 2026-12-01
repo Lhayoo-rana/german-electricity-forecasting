@@ -40,15 +40,13 @@ hourly_load = df.groupby("hour")[
 
 st.line_chart(hourly_load)
 
-st.header("Average Electricity Load by Day")
+st.header("Electricity Load Distribution by Day")
+
+import matplotlib.pyplot as plt
 
 df["day_of_week"] = df["Start date"].dt.dayofweek
 
-daily_load = df.groupby("day_of_week", as_index=False)[
-    "grid load [MWh] Calculated resolutions"
-].mean()
-
-daily_load["day"] = daily_load["day_of_week"].map({
+df["day"] = df["day_of_week"].map({
     0: "Monday",
     1: "Tuesday",
     2: "Wednesday",
@@ -58,11 +56,21 @@ daily_load["day"] = daily_load["day_of_week"].map({
     6: "Sunday"
 })
 
-st.scatter_chart(
-    daily_load,
-    x="day",
-    y="grid load [MWh] Calculated resolutions"
+fig, ax = plt.subplots(figsize=(10, 5))
+
+df.boxplot(
+    column="grid load [MWh] Calculated resolutions",
+    by="day",
+    ax=ax
 )
+
+ax.set_title("Electricity Load Distribution by Day")
+ax.set_xlabel("Day of Week")
+ax.set_ylabel("Grid Load (MWh)")
+fig.suptitle("")
+
+plt.tight_layout()
+st.pyplot(fig)
 
 st.header("Historical Electricity Load")
 
