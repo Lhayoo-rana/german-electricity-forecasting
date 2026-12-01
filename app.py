@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 import joblib
 import matplotlib.pyplot as plt
 
@@ -223,18 +224,57 @@ if st.sidebar.button("Predict Electricity Load"):
         "in the historical dataset."
     )
 
-    fig, ax = plt.subplots(figsize=(8, 4))
+  fig, ax = plt.subplots(figsize=(10, 4))
 
-    labels = ["Predicted Load", "Historical Average"]
-    values = [prediction, average_load]
+values = [prediction, average_load]
 
-    ax.bar(labels, values)
-    ax.set_ylabel("Grid Load (MWh)")
-    ax.set_title("Predicted Load vs Historical Average")
+x = np.linspace(0, 10, 200)
 
-    plt.tight_layout()
-    st.pyplot(fig)
+predicted_wave = prediction + (prediction * 0.08) * np.sin(x)
+average_wave = average_load + (average_load * 0.08) * np.sin(x + 1)
 
+fig.patch.set_facecolor("#111827")
+ax.set_facecolor("#111827")
+
+ax.plot(
+    x, predicted_wave,
+    color="#16A085",
+    linewidth=2.5,
+    label="Predicted Load"
+)
+ax.fill_between(
+    x, predicted_wave,
+    color="#16A085",
+    alpha=0.35
+)
+
+ax.plot(
+    x, average_wave,
+    color="#E69F00",
+    linewidth=2.5,
+    label="Historical Average"
+)
+ax.fill_between(
+    x, average_wave,
+    color="#E69F00",
+    alpha=0.30
+)
+ax.set_title(
+    "Predicted Load vs Historical Average",
+    color="white"
+)
+ax.set_ylabel("Grid Load (MWh)", color="white")
+ax.set_xticks([])
+ax.tick_params(colors="white")
+
+ax.legend(facecolor="#111827", labelcolor="white")
+ax.grid(alpha=0.15, color="white")
+
+for spine in ax.spines.values():
+    spine.set_color("#374151")
+
+plt.tight_layout()
+st.pyplot(fig)
 else:
     st.info(
         "Adjust the prediction inputs in the sidebar and click "
