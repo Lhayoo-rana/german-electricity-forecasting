@@ -4,6 +4,10 @@
 
 Check out the dashboard here: [Germany Electricity Load Dashboard](https://german-electricity-forecasting-ahxbk2pxjvcbpcty4nam4n.streamlit.app/)
 
+## Video Demonstration
+
+[Watch the Project Demonstration](YOUR_VIDEO_URL)
+
 ## About the Project
 
 This project is about analysing electricity consumption in Germany and using machine learning to predict electricity demand.
@@ -132,11 +136,11 @@ The dashboard allows users to:
 - Adjust input features and generate a prediction.
 - Compare the prediction with historical load context.
 
-The dashboard was built with Streamlit and deployed using Streamlit Community Cloud.
+The dashboard was built with Streamlit and deployed using Streamlit Community Cloud. The prediction is generated using user-provided input values.
+The comparison with historical average load provides additional context and does not represent an automatic hourly forecast.
 
 ## Repository Structure
 
-```text
 german-electricity-forecasting/
 │
 ├── .streamlit/
@@ -167,6 +171,24 @@ german-electricity-forecasting/
 ├── .gitignore
 └── README.md
 
+## How to Run the Application
+
+Clone the repository:
+
+git clone https://github.com/Lhayoo-rana/german-electricity-forecasting.git
+
+Navigate to the project folder:
+
+cd german-electricity-forecasting
+
+Install the required libraries:
+
+pip install -r requirements.txt
+
+Run the Streamlit application:
+
+streamlit run app.py
+
 ## Project Status
 
 The main stages of the project have been completed, including data cleaning, feature engineering, model training, evaluation, tuning and dashboard deployment.
@@ -181,3 +203,4 @@ The electricity data used in this project comes from **SMARD**, the German elect
 - [SMARD Data Use Information](https://www.smard.de/en/all-about-our-data-download-section-210130)
 
 The data is used in accordance with the applicable SMARD data-use terms and licence.
+
