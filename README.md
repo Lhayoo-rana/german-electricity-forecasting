@@ -141,51 +141,62 @@ The comparison with historical average load provides additional context and does
 
 ## Repository Structure
 
+```text
 german-electricity-forecasting/
 │
-├── .streamlit/
+├── 📂 .streamlit/
+│   └── config.toml
 │
-├── data/
-│   └── processed/
+├── 📂 data/
+│   ├── 📂 raw/
+│   │   └── energy_consumption.csv
+│   │
+│   └── 📂 processed/
+│       ├── electricity_cleaned.csv
+│       └── electricity_featured.csv
 │
-├── notebooks/
+├── 📂 notebooks/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_feature_engineering.ipynb
-│   └── 03_modeling.ipynb
+│   └── 03_modelling.ipynb
 │
-├── results/
-│   ├── figures/
-│   │   ├── daily_load.png
-│   │   └── actual_vs_predicted.png
+├── 📂 reports/
+│   └── .gitkeep
+│
+├── 📂 results/
+│   ├── 📂 figures/
+│   │   ├── actual_vs_predicted.png
+│   │   └── daily_load.png
 │   │
-│   └── tables/
+│   └── 📂 tables/
 │       └── final_model_results.csv
 │
-├── src/
+├── 📂 src/
+│   ├── .gitkeep
 │   └── save_model.py
 │
-├── reports/
-├── tests/
-├── app.py
-├── requirements.txt
 ├── .gitignore
-└── README.md
+├── README.md
+├── app.py
+└── requirements.txt
+```
+
 
 ## How to Run the Application
 
-Clone the repository:
+* Clone the repository:
 
 git clone https://github.com/Lhayoo-rana/german-electricity-forecasting.git
 
-Navigate to the project folder:
+* Navigate to the project folder:
 
 cd german-electricity-forecasting
 
-Install the required libraries:
+* Install the required libraries:
 
 pip install -r requirements.txt
 
-Run the Streamlit application:
+* Run the Streamlit application:
 
 streamlit run app.py
 
