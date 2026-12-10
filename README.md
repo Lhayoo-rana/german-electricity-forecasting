@@ -144,35 +144,31 @@ The comparison with historical average load provides additional context and does
 ```text
 german-electricity-forecasting/
 │
-├── 📂 .streamlit/
+├──  .streamlit/
 │   └── config.toml
 │
-├── 📂 data/
-│   ├── 📂 raw/
+├──  data/
+│   ├──  raw/
 │   │   └── energy_consumption.csv
 │   │
-│   └── 📂 processed/
+│   └──  processed/
 │       ├── electricity_cleaned.csv
 │       └── electricity_featured.csv
 │
-├── 📂 notebooks/
+├──  notebooks/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_feature_engineering.ipynb
 │   └── 03_modelling.ipynb
 │
-├── 📂 reports/
-│   └── .gitkeep
-│
-├── 📂 results/
-│   ├── 📂 figures/
+├──  results/
+│   ├──  figures/
 │   │   ├── actual_vs_predicted.png
 │   │   └── daily_load.png
 │   │
-│   └── 📂 tables/
+│   └──  tables/
 │       └── final_model_results.csv
 │
-├── 📂 src/
-│   ├── .gitkeep
+├── src/
 │   └── save_model.py
 │
 ├── .gitignore
