@@ -177,24 +177,38 @@ german-electricity-forecasting/
 └── requirements.txt
 ```
 
-
 ## How to Run the Application
 
-* Clone the repository:
+Follow these steps to run the Streamlit dashboard locally.
 
+**1. Clone the repository**
+
+```bash
 git clone https://github.com/Lhayoo-rana/german-electricity-forecasting.git
+```
 
-* Navigate to the project folder:
+**2. Navigate to the project directory**
 
+```bash
 cd german-electricity-forecasting
+```
 
-* Install the required libraries:
+**3. Install the required dependencies**
 
+```bash
 pip install -r requirements.txt
+```
 
-* Run the Streamlit application:
+**4. Run the Streamlit application**
 
+```bash
 streamlit run app.py
+```
+
+The dashboard will open in your default web browser.
+
+**Note:** Ensure that the required dataset files are available in the appropriate project directories before running the application.
+
 
 ## Project Status
 
