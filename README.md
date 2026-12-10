@@ -6,7 +6,7 @@ Check out the dashboard here: [Germany Electricity Load Dashboard](https://germa
 
 ## Video Demonstration
 
-[Watch the Project Demonstration](YOUR_VIDEO_URL)
+[Video demonstration coming soon]
 
 ## About the Project
 
@@ -123,7 +123,7 @@ After tuning, I evaluated the model on a chronological holdout test set.
 | RMSE | 762.62 MWh |
 | R² | 0.9932 |
 
-The final model achieved an R² of 0.9932 on the test data, with relatively low prediction errors compared with the scale of the electricity load values.
+The final model achieved an R² of 0.9932 on the test data, with relatively low prediction errors compared with the scale of the electricity load values. The final test results are reported separately from the cross-validation results because the test dataset was kept separate from model training and hyperparameter tuning.
 
 ## Dashboard
 
@@ -139,33 +139,34 @@ The dashboard allows users to:
 The dashboard was built with Streamlit and deployed using Streamlit Community Cloud. The prediction is generated using user-provided input values.
 The comparison with historical average load provides additional context and does not represent an automatic hourly forecast.
 
+
 ## Repository Structure
 
 ```text
 german-electricity-forecasting/
 │
-├──  .streamlit/
+├── .streamlit/
 │   └── config.toml
 │
-├──  data/
-│   ├──  raw/
+├── data/
+│   ├── raw/
 │   │   └── energy_consumption.csv
 │   │
-│   └──  processed/
+│   └── processed/
 │       ├── electricity_cleaned.csv
 │       └── electricity_featured.csv
 │
-├──  notebooks/
+├── notebooks/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_feature_engineering.ipynb
 │   └── 03_modelling.ipynb
 │
-├──  results/
-│   ├──  figures/
+├── results/
+│   ├── figures/
 │   │   ├── actual_vs_predicted.png
 │   │   └── daily_load.png
 │   │
-│   └──  tables/
+│   └── tables/
 │       └── final_model_results.csv
 │
 ├── src/
@@ -176,6 +177,7 @@ german-electricity-forecasting/
 ├── app.py
 └── requirements.txt
 ```
+
 
 ## How to Run the Application
 
@@ -208,7 +210,6 @@ streamlit run app.py
 The dashboard will open in your default web browser.
 
 **Note:** Ensure that the required dataset files are available in the appropriate project directories before running the application.
-
 
 ## Project Status
 
